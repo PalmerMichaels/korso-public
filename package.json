@@ -1,0 +1,30 @@
+{
+  "name": "korso-public",
+  "version": "1.0.0",
+  "description": "Clean-room synthetic manufacturing intelligence workspace in TypeScript.",
+  "type": "module",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "cli": "node dist/src/index.js",
+    "report": "node dist/src/index.js --report dist/factory-report.html",
+    "test": "npm run build && node dist/tests/run-validation.test.js",
+    "validate": "npm test"
+  },
+  "keywords": [
+    "manufacturing",
+    "analytics",
+    "typescript",
+    "clean-room",
+    "synthetic-data"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

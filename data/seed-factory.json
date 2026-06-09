@@ -1,0 +1,399 @@
+{
+  "generatedAt": "2026-06-09T08:00:00.000Z",
+  "planningWindowHours": 8,
+  "onboarding": {
+    "plantName": "Northline Demo Works",
+    "phase": "pilot",
+    "completedSteps": [
+      "Map plant hierarchy",
+      "Invite plant team",
+      "Load synthetic baseline"
+    ],
+    "nextSteps": [
+      "Review anomaly rules",
+      "Confirm role permissions",
+      "Run mocked integration dry run"
+    ]
+  },
+  "roles": [
+    {
+      "id": "plant-manager",
+      "label": "Plant Manager",
+      "permissions": [
+        "view-fleet",
+        "assign-tasks",
+        "approve-status"
+      ]
+    },
+    {
+      "id": "maintenance-lead",
+      "label": "Maintenance Lead",
+      "permissions": [
+        "view-assets",
+        "update-maintenance",
+        "acknowledge-anomalies"
+      ]
+    },
+    {
+      "id": "operator",
+      "label": "Line Operator",
+      "permissions": [
+        "view-workcell",
+        "update-task-status"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "assembly-line-a",
+      "name": "Assembly Line A",
+      "area": "Final Assembly",
+      "targetUnitsPerHour": 120,
+      "plannedHours": 8,
+      "runtimeHours": 7.1,
+      "goodUnits": 805,
+      "scrapUnits": 24,
+      "reworkUnits": 16,
+      "downtime": [
+        {
+          "code": "DT-CHANGE",
+          "reason": "Mold changeover",
+          "minutes": 28,
+          "category": "changeover"
+        },
+        {
+          "code": "DT-VISION",
+          "reason": "Vision calibration hold",
+          "minutes": 34,
+          "category": "unplanned"
+        },
+        {
+          "code": "DT-MATERIAL",
+          "reason": "Empty tote wait",
+          "minutes": 18,
+          "category": "unplanned"
+        }
+      ],
+      "qualityChecks": [
+        {
+          "metric": "Dimensional sample",
+          "passed": 394,
+          "failed": 9
+        },
+        {
+          "metric": "Seal inspection",
+          "passed": 411,
+          "failed": 15
+        }
+      ],
+      "maintenance": [
+        {
+          "asset": "Conveyor drive",
+          "status": "completed",
+          "dueInHours": 0,
+          "riskScore": 0.18,
+          "note": "Routine lubrication closed during first shift."
+        },
+        {
+          "asset": "Heat sealer",
+          "status": "scheduled",
+          "dueInHours": 16,
+          "riskScore": 0.42,
+          "note": "Seal temperature variance trending upward."
+        }
+      ],
+      "orders": [
+        {
+          "sku": "SYN-HOUSING-100",
+          "dueDate": "2026-06-10",
+          "priority": "high",
+          "plannedUnits": 900,
+          "completedUnits": 805
+        }
+      ]
+    },
+    {
+      "id": "case-line-b",
+      "name": "Case Line B",
+      "area": "Packaging",
+      "targetUnitsPerHour": 95,
+      "plannedHours": 8,
+      "runtimeHours": 6.2,
+      "goodUnits": 545,
+      "scrapUnits": 30,
+      "reworkUnits": 18,
+      "downtime": [
+        {
+          "code": "DT-JAM",
+          "reason": "Case former jam",
+          "minutes": 62,
+          "category": "unplanned"
+        },
+        {
+          "code": "DT-CHANGE",
+          "reason": "Carton size change",
+          "minutes": 31,
+          "category": "changeover"
+        },
+        {
+          "code": "DT-CLEAN",
+          "reason": "Sanitation window",
+          "minutes": 15,
+          "category": "planned"
+        }
+      ],
+      "qualityChecks": [
+        {
+          "metric": "Barcode readability",
+          "passed": 531,
+          "failed": 14
+        },
+        {
+          "metric": "Carton crush sample",
+          "passed": 505,
+          "failed": 26
+        }
+      ],
+      "maintenance": [
+        {
+          "asset": "Label applicator",
+          "status": "overdue",
+          "dueInHours": -6,
+          "riskScore": 0.78,
+          "note": "Missed roller inspection after recurring skew alarms."
+        }
+      ],
+      "orders": [
+        {
+          "sku": "SYN-KIT-240",
+          "dueDate": "2026-06-09",
+          "priority": "high",
+          "plannedUnits": 720,
+          "completedUnits": 545
+        }
+      ]
+    },
+    {
+      "id": "cell-line-c",
+      "name": "Cell Line C",
+      "area": "Precision Cell",
+      "targetUnitsPerHour": 75,
+      "plannedHours": 8,
+      "runtimeHours": 7.6,
+      "goodUnits": 558,
+      "scrapUnits": 8,
+      "reworkUnits": 5,
+      "downtime": [
+        {
+          "code": "DT-PM",
+          "reason": "Scheduled spindle check",
+          "minutes": 24,
+          "category": "planned"
+        },
+        {
+          "code": "DT-AIR",
+          "reason": "Compressed air dip",
+          "minutes": 6,
+          "category": "unplanned"
+        }
+      ],
+      "qualityChecks": [
+        {
+          "metric": "Surface finish",
+          "passed": 276,
+          "failed": 3
+        },
+        {
+          "metric": "Gauge repeatability",
+          "passed": 282,
+          "failed": 5
+        }
+      ],
+      "maintenance": [
+        {
+          "asset": "CNC spindle",
+          "status": "scheduled",
+          "dueInHours": 28,
+          "riskScore": 0.24,
+          "note": "Preventive inspection planned after weekend run."
+        }
+      ],
+      "orders": [
+        {
+          "sku": "SYN-BRACKET-075",
+          "dueDate": "2026-06-11",
+          "priority": "medium",
+          "plannedUnits": 560,
+          "completedUnits": 558
+        }
+      ]
+    },
+    {
+      "id": "packaging-line-d",
+      "name": "Packaging Line D",
+      "area": "Outbound Pack",
+      "targetUnitsPerHour": 110,
+      "plannedHours": 8,
+      "runtimeHours": 5.4,
+      "goodUnits": 472,
+      "scrapUnits": 44,
+      "reworkUnits": 31,
+      "downtime": [
+        {
+          "code": "DT-FEEDER",
+          "reason": "Feeder gap fault",
+          "minutes": 95,
+          "category": "unplanned"
+        },
+        {
+          "code": "DT-ROBOT",
+          "reason": "Robot handoff retry",
+          "minutes": 42,
+          "category": "unplanned"
+        },
+        {
+          "code": "DT-CHANGE",
+          "reason": "Pack pattern change",
+          "minutes": 21,
+          "category": "changeover"
+        }
+      ],
+      "qualityChecks": [
+        {
+          "metric": "Weight verification",
+          "passed": 436,
+          "failed": 28
+        },
+        {
+          "metric": "Label presence",
+          "passed": 421,
+          "failed": 31
+        }
+      ],
+      "maintenance": [
+        {
+          "asset": "Feeder bowl",
+          "status": "overdue",
+          "dueInHours": -14,
+          "riskScore": 0.91,
+          "note": "Inspection skipped after two fault resets."
+        },
+        {
+          "asset": "Robot end effector",
+          "status": "scheduled",
+          "dueInHours": 8,
+          "riskScore": 0.66,
+          "note": "Grip pad replacement queued for maintenance window."
+        }
+      ],
+      "orders": [
+        {
+          "sku": "SYN-PACK-310",
+          "dueDate": "2026-06-09",
+          "priority": "high",
+          "plannedUnits": 780,
+          "completedUnits": 472
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Mock MES feed",
+      "type": "production-events",
+      "status": "healthy",
+      "lastSyncMinutesAgo": 4,
+      "mocked": true
+    },
+    {
+      "name": "Mock quality log",
+      "type": "inspection-results",
+      "status": "healthy",
+      "lastSyncMinutesAgo": 7,
+      "mocked": true
+    },
+    {
+      "name": "Mock maintenance board",
+      "type": "work-orders",
+      "status": "delayed",
+      "lastSyncMinutesAgo": 43,
+      "mocked": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-packaging-feeder",
+      "title": "Inspect feeder bowl gap setting",
+      "lineId": "packaging-line-d",
+      "ownerRole": "maintenance-lead",
+      "status": "blocked",
+      "severity": "critical",
+      "linkedAnomalyCode": "ANOM-FEEDER-DRIFT",
+      "dueInHours": 2
+    },
+    {
+      "id": "task-case-labeler",
+      "title": "Validate label applicator roller condition",
+      "lineId": "case-line-b",
+      "ownerRole": "maintenance-lead",
+      "status": "in-progress",
+      "severity": "warning",
+      "linkedAnomalyCode": "ANOM-LABEL-SKEW",
+      "dueInHours": 6
+    },
+    {
+      "id": "task-vision-calibration",
+      "title": "Re-run synthetic vision calibration checklist",
+      "lineId": "assembly-line-a",
+      "ownerRole": "operator",
+      "status": "open",
+      "severity": "warning",
+      "linkedAnomalyCode": "ANOM-VISION-HOLD",
+      "dueInHours": 4
+    },
+    {
+      "id": "task-role-review",
+      "title": "Approve pilot status rules",
+      "lineId": "cell-line-c",
+      "ownerRole": "plant-manager",
+      "status": "ready-for-review",
+      "severity": "info",
+      "linkedAnomalyCode": "ANOM-AIR-DIP",
+      "dueInHours": 24
+    }
+  ],
+  "anomalies": [
+    {
+      "code": "ANOM-FEEDER-DRIFT",
+      "lineId": "packaging-line-d",
+      "signal": "Feeder current variance exceeded synthetic baseline",
+      "explanation": "Repeated gap faults align with overdue feeder inspection and lower packaging yield.",
+      "confidence": 0.88,
+      "severity": "critical"
+    },
+    {
+      "code": "ANOM-LABEL-SKEW",
+      "lineId": "case-line-b",
+      "signal": "Label skew alarms clustered after carton changeover",
+      "explanation": "The mocked maintenance board shows an overdue roller inspection for the label applicator.",
+      "confidence": 0.76,
+      "severity": "warning"
+    },
+    {
+      "code": "ANOM-VISION-HOLD",
+      "lineId": "assembly-line-a",
+      "signal": "Vision calibration holds increased during first shift",
+      "explanation": "Downtime coincides with seal inspection failures, suggesting a demo quality gate review.",
+      "confidence": 0.69,
+      "severity": "warning"
+    },
+    {
+      "code": "ANOM-AIR-DIP",
+      "lineId": "cell-line-c",
+      "signal": "Compressed air pressure dip detected",
+      "explanation": "Brief disruption had low production impact and is included to show role-aware acknowledgement.",
+      "confidence": 0.52,
+      "severity": "info"
+    }
+  ]
+}
